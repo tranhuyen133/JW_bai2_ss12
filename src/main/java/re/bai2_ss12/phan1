@@ -1,0 +1,28 @@
+/*
+ * PHẦN 1 - PHÂN TÍCH
+ *
+ * Trong Spring Boot, khi thêm các thư viện thuộc hệ sinh thái Spring,
+ * chúng ta thường không cần ghi rõ số phiên bản vì Spring Boot đã có
+ * cơ chế quản lý phiên bản tự động.
+ *
+ * Cơ chế này đến từ Spring Boot Dependency Management.
+ * Khi project dùng plugin Spring Boot, các starter như:
+ *
+ * - spring-boot-starter-web
+ * - spring-boot-starter-validation
+ * - spring-boot-starter-thymeleaf
+ *
+ * sẽ được Spring Boot tự chọn version phù hợp với phiên bản Spring Boot
+ * của project.
+ *
+ * Vì vậy ta chỉ cần khai báo:
+ *
+ * implementation 'org.springframework.boot:spring-boot-starter-validation'
+ *
+ * mà không cần viết:
+ *
+ * implementation 'org.springframework.boot:spring-boot-starter-validation:...'
+ *
+ * Việc không ghi version thủ công giúp tránh xung đột thư viện,
+ * tránh sai phiên bản giữa Spring Boot và các dependency liên quan.
+ */

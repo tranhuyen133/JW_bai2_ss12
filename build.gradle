@@ -1,0 +1,77 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 're'
+version = '0.0.1-SNAPSHOT'
+description = 'bai2_ss12'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    /*
+     * CODE SAI:
+     *
+     * runtimeOnly 'org.projectlombok:lombok'
+     *
+     * Sai vì Lombok không phải thư viện dùng lúc ứng dụng đang chạy.
+     * Lombok chỉ dùng trong quá trình biên dịch để sinh code tự động
+     * như getter, setter, constructor.
+     *
+     * Vì vậy không dùng runtimeOnly cho Lombok.
+     */
+
+    /*
+     * CODE ĐÚNG CHO LOMBOK:
+     *
+     * compileOnly: cho phép dùng Lombok khi compile,
+     * nhưng không đóng gói Lombok vào file build cuối cùng.
+     *
+     * annotationProcessor: cho phép Lombok xử lý annotation
+     * như @Getter, @Setter, @NoArgsConstructor, @AllArgsConstructor.
+     */
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+
+    /*
+     * CODE SAI:
+     *
+     * testImplementation 'org.springframework.boot:spring-boot-starter-validation'
+     *
+     * Sai vì Validation không chỉ dùng cho test.
+     * Validation cần dùng khi ứng dụng chạy thật để xử lý các annotation
+     * như @NotBlank, @NotNull, @Size, @Min, @Max.
+     *
+     * Nếu để testImplementation, thư viện Validation chỉ có trong môi trường test,
+     * khi chạy ứng dụng thật có thể bị lỗi hoặc không validate được dữ liệu.
+     */
+
+    /*
+     * CODE ĐÚNG CHO VALIDATION:
+     *
+     * implementation: dùng cho cả lúc compile và runtime.
+     * Module quản lý thuốc cần Validation khi chạy ứng dụng thật,
+     * nên phải khai báo bằng implementation.
+     */
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
